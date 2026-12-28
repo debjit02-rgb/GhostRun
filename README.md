@@ -1,10 +1,27 @@
 # GhostRun
 
-**Inspect. Simulate. Decide.**
-
-GhostRun is a proposed browser tool for inspecting how agents from different websites work together. Before approving an action, a user should be able to see which agents are involved, what information they request, and what happens if access is denied.
+GhostRun runs portable Neuro SAN networks in the browser. The development workspace connects to two independent local print services, compares synthetic quotes against a budget and exposes execution events.
 
 Built for Cognizant’s Open Agentic Web Challenge.
+
+## Run the browser workspace
+
+Install Git and Node.js 22 or newer. The first build downloads a pinned copy of the [Cognizant runtime and checker](https://github.com/cognizant-ai-labs/agentic-web/tree/a5efcf59148eebb7f37a97874532f9f6d03637df).
+
+```sh
+npm ci
+npm run build
+npm test
+npm start
+```
+
+Open [GhostRun](http://127.0.0.1:8310/). Select **Compare partner quotes** and approve contact with [PrintHub](http://127.0.0.1:8311/) and [QuickBind](http://127.0.0.1:8312/). This path reads live synthetic rates through the two action bridges without using a model. Delivery costs ₹320 at both shops, so a ₹300 budget excludes both.
+
+For agent chat, choose **Use local Qwen** with Ollama running locally and `qwen2.5:7b-instruct` installed, or configure a provider in the model settings. Try “What can the current profile share?” and “Compare both print shops for pickup.” Model responses can vary. Check quoted amounts against the direct comparison.
+
+Use fictional data only. The provider receives chat history and tool results. The structured job limits fields and the message filter catches some common personal details. Free text can still contain sensitive information. No payment or ordering tools are included.
+
+See [runtime and integration notes](ARCHITECTURE.md) for checks, event contracts and deployment settings.
 
 ## Try the offline handbook
 
@@ -17,7 +34,7 @@ For standard printing and binding, PrintHub quotes ₹270 for pickup and QuickBi
 
 **Demo status** — The handbook uses synthetic prices and scripted events. It runs locally, makes no agent or model calls, and sends no addresses, orders, or payments. Checklist progress stays in each browser and does not sync across the team.
 
-## Planned architecture
+## Architecture
 
 | Component | Purpose |
 | --- | --- |

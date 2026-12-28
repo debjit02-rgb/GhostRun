@@ -1,0 +1,119 @@
+{
+  "metadata": {
+    "description": "Compare synthetic print quotes and permissions.",
+    "sample_queries": [
+      "What can the current profile share?",
+      "Compare both print shops for pickup.",
+      "Which shops fit my selected budget?"
+    ]
+  },
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash"
+  },
+  "max_steps": 12,
+  "tools": [
+    {
+      "name": "main_orchestrator",
+      "function": {
+        "description": "Compare synthetic print quotes and permissions.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Task with approved synthetic details only."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "For policy questions call website_inspect_policy. For comparisons delegate to intent_understanding, then network_discovery. Pass returned quotes and constraints to comparison_decision. Explain the cheaper eligible option or a tie. Never invent missing quotes. Use only tool results for facts. Report missing data or refusals honestly. Never request personal data or claim an order was placed.",
+      "tools": [
+        "website_inspect_policy",
+        "intent_understanding",
+        "network_discovery",
+        "comparison_decision"
+      ]
+    },
+    {
+      "name": "intent_understanding",
+      "function": {
+        "description": "Identify fulfilment and budget constraints.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Task with approved synthetic details only."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "Read website_inspect_policy and report the permitted fulfilment and budget. The selected profile overrides conflicting requests. Use only tool results for facts. Report missing data or refusals honestly. Never request personal data or claim an order was placed.",
+      "tools": [
+        "website_inspect_policy"
+      ]
+    },
+    {
+      "name": "network_discovery",
+      "function": {
+        "description": "Find approved providers and request print quotes.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Task with approved synthetic details only."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "Call website_list_partners then ask each linked partner network for both synthetic rates. Send only the words \"Quote standard printing and binding\". Report unavailable partners separately. Use only tool results for facts. Report missing data or refusals honestly. Never request personal data or claim an order was placed.",
+      "tools": [
+        "website_list_partners"
+      ]
+    },
+    {
+      "name": "comparison_decision",
+      "function": {
+        "description": "Compare returned INR totals against budget.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Task with approved synthetic details only."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "Call website_compare_quotes with the available quotes. Explain the returned ranking, ties and budget exclusions. Use only tool results for facts. Report missing data or refusals honestly. Never request personal data or claim an order was placed.",
+      "tools": [
+        "website_compare_quotes"
+      ]
+    },
+    {
+      "name": "website_inspect_policy",
+      "toolbox": "website_inspect_policy"
+    },
+    {
+      "name": "website_list_partners",
+      "toolbox": "website_list_partners"
+    },
+    {
+      "name": "website_compare_quotes",
+      "toolbox": "website_compare_quotes"
+    }
+  ]
+}

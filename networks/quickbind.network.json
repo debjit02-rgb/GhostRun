@@ -1,0 +1,41 @@
+{
+  "metadata": {
+    "description": "Read synthetic print and bind rates.",
+    "sample_queries": [
+      "What is your pickup quote?",
+      "What does delivery cost?"
+    ]
+  },
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash"
+  },
+  "max_steps": 12,
+  "tools": [
+    {
+      "name": "quickbind_desk",
+      "function": {
+        "description": "Read synthetic print and bind rates.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Task with approved synthetic details only."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "Always call website_quote. Return the provider name and both INR totals exactly. Use only tool results for facts. Report missing data or refusals honestly. Never request personal data or claim an order was placed.",
+      "tools": [
+        "website_quote"
+      ]
+    },
+    {
+      "name": "website_quote",
+      "toolbox": "website_quote"
+    }
+  ]
+}

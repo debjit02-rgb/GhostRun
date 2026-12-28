@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BRAND · Agent workspace</title>
+<link rel="stylesheet" href="./assistant.css">
+<style>
+body{margin:auto;max-width:1160px;padding:4vw;background:#100e1b;color:#f7f5ff;font:16px/1.6 system-ui}
+header,form{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+small,a{color:#c3afff}h1{letter-spacing:-.05em;font-size:40px;margin:0}
+form,details{background:#201c31;padding:18px;border-radius:15px;margin:16px 0}
+select,input,button{font:inherit;padding:8px;border:1px solid #9387b7;border-radius:8px}
+button{background:#6942ce;color:white;cursor:pointer}
+#agent-app{--ns-primary:#6544cb;--ns-accent:#6544cb;color:#221e31;background:white;padding:12px;border-radius:16px}
+#log{max-height:220px;overflow:auto;font:14px/1.8 monospace}
+</style>
+<header><h1>BRAND</h1><a href="./agent-manifest.json">Agent manifest ↗</a></header>
+<p>Standard printing and binding · 100 pages · Synthetic prices in INR. No purchases or payments.</p>
+<form hidden id="job" style="display:none">
+<label>Profile <select id="profile"><option value="pickup">Pickup</option><option value="locality">Locality only</option><option value="delivery">Home delivery estimate</option></select></label>
+<label>Budget ₹ <input id="budget" type="number" min="1" max="100000" required value="300"></label>
+<button>Compare partner quotes</button></form>
+<output id="result"></output>
+<p><button hidden id="local" type="button">Use local Qwen</button></p>
+<p id="status" role="status">Loading network…</p>
+<small>Chat sends messages, history and tool results to your selected provider. Use fictional data only. Start a new chat when changing profiles.</small>
+<section id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></section>
+<details open><summary>Runtime events</summary><ol id="log"></ol></details>
+<script type="module" src="./app.js"></script></html>
