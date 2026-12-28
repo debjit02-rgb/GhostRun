@@ -22,7 +22,7 @@ try{
     location.reload()
   }
   const route=enabled?{router:'http://127.0.0.1:11434/v1',model:'qwen2.5:7b-instruct',byokKey:'ollama'}:{}
-  const {engine,trace:bus}=await boot('#agent-app',{originUrl:new URL('.',location.href).href,...route})
+  const {engine,trace:bus}=await boot('#agent-app',{originUrl:new URL('.',location.href).href,sandboxWorkerUrl:new URL('./runtime/sandbox-worker.js',location.href).href,...route})
   bus.addEventListener('event',({detail:e})=>{
     if(e.phase!=='update')emit(e.kind+'.'+e.phase)
   })
@@ -45,10 +45,17 @@ try{
     form.onsubmit=async e=>{
       e.preventDefault()
       if(!providers.length)return
+      if(form.querySelector('button').disabled)return
       const current=++run
       const job=jobInputs()
       const peers=engine.top.manifest.allowed_peers
-      if(!confirm('Read synthetic quotes from '+peers.join(' and ')+'? No job details are sent.'))return
+      if(!confirm('Load partner networks and read synthetic quotes from '+peers.join(' and ')+'? No job details are sent.')){
+        byId('result').textContent='Partner contact declined.'
+        emit('partners.declined')
+        return
+      }
+      const button=form.querySelector('button')
+      button.disabled=true
       byId('result').textContent='Reading quotes…'
       const results=await Promise.allSettled(peers.map(async(origin,i)=>{
         const name=providers[i]
@@ -62,7 +69,9 @@ try{
         emit(name+'.quote')
         return [name,quote]
       }))
+      button.disabled=false
       if(current!==run)return
+      results.forEach((r,i)=>{if(r.status==='rejected')emit(providers[i]+'.unavailable')})
       const quotes=Object.fromEntries(results.filter(r=>r.status==='fulfilled').map(r=>r.value))
       const {options,best}=compare(job,quotes)
       byId('result').textContent=[job.mode,...options.map(x=>x.provider+' ₹'+x.amount),

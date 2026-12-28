@@ -1,3 +1,4 @@
+import {consumeAgentBudget,consumeRemoteBudget} from '../out/ghostrun/runtime/runner.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {context,compare,connectRouter} from '../site/core.js'
@@ -45,3 +46,23 @@ for(const name of ['ghostrun']){
     assert.equal(manifest.peer_policy.mode,'closed')
   })
 }
+
+test('composition stops at the agent, peer and elapsed-time limits',()=>{
+  const budget={deadline:100,maxAgentCalls:1,agentCalls:0,remoteCalls:0,maxRemoteCalls:2,maxCallsPerPeer:1,peerCalls:new Map()}
+  assert.equal(consumeAgentBudget(budget,1),null)
+  assert.match(consumeAgentBudget(budget,2),/limit/)
+  assert.equal(consumeRemoteBudget(budget,'one',3),null)
+  assert.match(consumeRemoteBudget(budget,'one',4),/already consulted/)
+  assert.equal(consumeRemoteBudget(budget,'two',5),null)
+  assert.match(consumeRemoteBudget(budget,'three',6),/limit/)
+  assert.match(consumeRemoteBudget(budget,'four',100),/deadline/)
+  assert.equal(budget.remoteCalls,2)
+})
+test('the default host publishes the required data and no test services',()=>{
+  const read=name=>JSON.parse(readFileSync('out/ghostrun/'+name))
+  const manifest=read('agent-manifest.json')
+  assert.deepEqual(read('links.json').networks.ghostrun,{})
+  assert.deepEqual(manifest.actions.agentTools,['job','list_partners','compare_quotes'])
+  assert.ok(manifest.allowed_peers.every(origin=>origin.startsWith('https://')))
+  assert.equal(manifest.deployment.browser_mock,false)
+})

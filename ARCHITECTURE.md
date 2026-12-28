@@ -44,3 +44,19 @@ node .upstream/conformance/check_site.mjs https://your-host.example/
 ```
 
 Review the actual model exchange and test each external peer separately. The local scripted check covers neither public hosting nor partner availability.
+
+## Challenge verification
+
+The host targets the [Cognizant MVP specification](https://github.com/cognizant-ai-labs/agentic-web/blob/a5efcf59148eebb7f37a97874532f9f6d03637df/docs/worldwide_agentic_web_mvp_spec.md) and [Stage 1 checker](https://github.com/cognizant-ai-labs/agentic-web/tree/a5efcf59148eebb7f37a97874532f9f6d03637df/conformance).
+
+| Area | Host evidence |
+| --- | --- |
+| Portable network and public files | Build generates the manifest, links and resolved graph. Unit tests validate the front agent and action list. |
+| Browser execution | The scripted checker exercises the page and local tool. The host test uses local Qwen to read a changed budget. |
+| Cross-origin composition | The interoperability test drives a scripted model through discovery, a peer session and a grounded quote. It checks requests for unintended authorization headers and model payloads for an undeclared private marker. |
+| Failure handling | Tests cover a refused contact, unavailable provider, missing name, mismatched front agent, cycle, disallowed origin, redirect and execution budgets. |
+| Public availability | Requires a live HTTPS URL. Verify cross-origin access, actual provider exchange and deployed partner compatibility separately. |
+
+The generated host applies [targeted transport changes](host-runtime.mjs) to the pinned runtime. Manifest, graph and link reads have 15-second request deadlines and reject redirects. Chat requests reject redirects and omit ambient credentials. Network definitions must stay on the approved origin. Linked coded-tool bundles are unsupported. The source checkout and test partner runtimes remain unchanged.
+
+The fixture test scripts model replies to make the delegation path reproducible. Local Qwen checks are separate. Neither substitutes for the official live-model check on the submission URL.

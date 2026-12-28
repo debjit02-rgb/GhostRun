@@ -104,11 +104,16 @@ Run these from the repository root in another terminal. Keep the relevant server
 | `npm test` | Default build | Input validation, ranking, model authorization hook, caller routing and network validation |
 | `npm run check` | Default server and Chrome | Upstream scripted Stage 1 file and page checks |
 | `node tests/host.mjs` | Default server, Chrome and local Qwen | Main agent reads the modified budget |
+| `node tests/interoperability.mjs` | Fixture server and Chrome | Scripted agent delegation, model routing, rejected networks and redirects |
 | `node tests/browser.mjs` | Fixture server and Chrome | Declining contact, price ranking, ties and offline fallback |
 | `node tests/inference.mjs` | Default build and local Qwen | Standalone model client comparison |
 | `node tests/live.mjs` | Fixture server, Chrome and local Qwen | Each peer session runs separately with real inference |
 
 The scripted check skips the official real-provider exchange. The local inference checks cover specific prompts. Public deployment, live partner compatibility and the full submission check remain unverified.
+
+### Challenge scope
+
+Review the [official requirements](https://cognizant-agenticweb.devpost.com/rules) and [host verification notes](ARCHITECTURE.md#challenge-verification) before submission. A public repository alone does not serve the required browser application. Deploy the generated host and check its HTTPS URL separately.
 
 ## Connect independent networks
 

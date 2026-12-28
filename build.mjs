@@ -1,3 +1,4 @@
+import {configureHost} from './host-runtime.mjs'
 import {execFileSync} from 'node:child_process'
 import {cpSync,existsSync,readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 
@@ -34,6 +35,7 @@ for(const name of ['ghostrun',...(fixtures?peers:[])]){
   cpSync(template+'bridge/action-bridge.html',dir+'bridge/action-bridge.html')
   cpSync(template+'assistant.css',dir+'assistant.css')
   if(host){
+    configureHost(dir)
     cpSync('site',dir,{recursive:true})
     writeFileSync(dir+'partners.js','export const providers='+JSON.stringify(peers)+'\n')
   }else{
