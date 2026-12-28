@@ -3,8 +3,9 @@ import assert from 'node:assert/strict'
 const browser=await chromium.launch({channel:'chrome'})
 try{
   const page=await browser.newPage()
-  await page.goto('http://127.0.0.1:8310/')
+  await page.goto('http://127.0.0.1:8410/')
   await page.waitForSelector('#job:visible')
+  page.on('dialog',dialog=>dialog.accept())
   await page.click('#local')
   await page.getByText(/Local Qwen selected/).waitFor()
   const results=await page.evaluate(async()=>{

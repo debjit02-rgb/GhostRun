@@ -1,7 +1,7 @@
 import {boot} from './runtime/index.js'
-import {protect,compare} from './core.js'
-import {policy} from './site-actions.js'
-import site from './identity.js'
+import {connectRouter,compare} from './core.js'
+import {job as jobInputs} from './site-actions.js'
+import {providers} from './partners.js'
 const byId=id=>document.getElementById(id)
 function emit(type){
   const log=byId('log')
@@ -13,7 +13,7 @@ function emit(type){
 }
 try{
   const local=byId('local')
-  const loopback=location.origin==='http://127.0.0.1:8310'
+  const loopback=['http://127.0.0.1:8410','http://127.0.0.1:8420'].includes(location.origin)
   const enabled=loopback&&sessionStorage.getItem('local-model')==='yes'
   local.hidden=!loopback
   local.textContent=enabled?'Switch to provider settings':'Use local Qwen'
@@ -26,23 +26,32 @@ try{
   bus.addEventListener('event',({detail:e})=>{
     if(e.phase!=='update')emit(e.kind+'.'+e.phase)
   })
-  protect(engine,emit)
+  connectRouter(engine,emit,async messages=>{
+    const authorize=window.ghostrunAuthorizeModel
+    if(authorize!==undefined)return authorize(messages)
+    return true // Standard runtime flow after the user selects a provider.
+  })
   byId('status').textContent=enabled?'Local Qwen selected · Requires Ollama on this computer':'Network ready · Choose a model in settings to chat.'
-  if(site==='ghostrun'){
+  {
     const form=byId('job')
     form.hidden=false
     form.style.display='flex'
     let run=0
-    form.oninput=()=>{run++;byId('result').textContent=''}
+    if(!providers.length){
+      form.querySelector('button').disabled=true
+      byId('result').textContent='No partner origins configured. Chat and local job tools are available.'
+    }
+    form.oninput=()=>{run++;if(providers.length)byId('result').textContent=''}
     form.onsubmit=async e=>{
       e.preventDefault()
+      if(!providers.length)return
       const current=++run
-      const job=policy()
+      const job=jobInputs()
       const peers=engine.top.manifest.allowed_peers
       if(!confirm('Read synthetic quotes from '+peers.join(' and ')+'? No job details are sent.'))return
       byId('result').textContent='Reading quotes…'
       const results=await Promise.allSettled(peers.map(async(origin,i)=>{
-        const name=['printhub','quickbind'][i]
+        const name=providers[i]
         const {base}=await engine.resolveRemote(origin+'/'+name,[],null,engine.top.manifest)
         const action=engine.actions.catalog({base,network:name}).find(a=>a.name==='quote'&&a.effect==='read')
         if(!action||new URL(base).origin!==origin)throw Error('Unsupported partner')

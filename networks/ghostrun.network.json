@@ -1,8 +1,8 @@
 {
   "metadata": {
-    "description": "Compare synthetic print quotes and permissions.",
+    "description": "Compare synthetic print quotes and budgets.",
     "sample_queries": [
-      "What can the current profile share?",
+      "What are the current job settings?",
       "Compare both print shops for pickup.",
       "Which shops fit my selected budget?"
     ]
@@ -15,7 +15,7 @@
     {
       "name": "main_orchestrator",
       "function": {
-        "description": "Compare synthetic print quotes and permissions.",
+        "description": "Compare synthetic print quotes and budgets.",
         "parameters": {
           "type": "object",
           "properties": {
@@ -29,9 +29,9 @@
           ]
         }
       },
-      "instructions": "For policy questions call website_inspect_policy. For comparisons delegate to intent_understanding, then network_discovery. Pass returned quotes and constraints to comparison_decision. Explain the cheaper eligible option or a tie. Never invent missing quotes. Use only tool results for facts. Report missing data or refusals honestly. Never request personal data or claim an order was placed.",
+      "instructions": "For job settings call website_job. For comparisons delegate to intent_understanding, then network_discovery. Pass returned quotes and constraints to comparison_decision. Explain the cheaper eligible option or a tie. Never invent missing quotes. Use only tool results for facts. Report missing data or refusals honestly. Never request personal data or claim an order was placed.",
       "tools": [
-        "website_inspect_policy",
+        "website_job",
         "intent_understanding",
         "network_discovery",
         "comparison_decision"
@@ -54,9 +54,9 @@
           ]
         }
       },
-      "instructions": "Read website_inspect_policy and report the permitted fulfilment and budget. The selected profile overrides conflicting requests. Use only tool results for facts. Report missing data or refusals honestly. Never request personal data or claim an order was placed.",
+      "instructions": "Read website_job and report the permitted fulfilment and budget. The selected fulfilment method overrides conflicting requests. Use only tool results for facts. Report missing data or refusals honestly. Never request personal data or claim an order was placed.",
       "tools": [
-        "website_inspect_policy"
+        "website_job"
       ]
     },
     {
@@ -76,7 +76,7 @@
           ]
         }
       },
-      "instructions": "Call website_list_partners then ask each linked partner network for both synthetic rates. Send only the words \"Quote standard printing and binding\". Report unavailable partners separately. Use only tool results for facts. Report missing data or refusals honestly. Never request personal data or claim an order was placed.",
+      "instructions": "Call website_list_partners. If empty, explain that no partners are configured and stop. Otherwise ask each linked partner network for both synthetic rates. Send only the words \"Quote standard printing and binding\". Report unavailable partners separately. Use only tool results for facts. Report missing data or refusals honestly. Never request personal data or claim an order was placed.",
       "tools": [
         "website_list_partners"
       ]
@@ -104,8 +104,8 @@
       ]
     },
     {
-      "name": "website_inspect_policy",
-      "toolbox": "website_inspect_policy"
+      "name": "website_job",
+      "toolbox": "website_job"
     },
     {
       "name": "website_list_partners",
