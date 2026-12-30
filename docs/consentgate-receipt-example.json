@@ -1,0 +1,49 @@
+{
+  "simulation": true,
+  "disclosure": "Simulation only. No order was placed and no payment was made.",
+  "runId": "r7",
+  "profile": "locality",
+  "quotes": [
+    {
+      "peer": "printhub",
+      "inr": 305,
+      "currency": "INR",
+      "synthetic": true,
+      "deliveryEstimate": 320,
+      "estimateLabel": "illustrative_delivery_estimate",
+      "binding": false
+    },
+    {
+      "peer": "quickbind",
+      "inr": 325,
+      "currency": "INR",
+      "synthetic": true,
+      "deliveryEstimate": 320,
+      "estimateLabel": "illustrative_delivery_estimate",
+      "binding": false
+    }
+  ],
+  "refusal": {
+    "action": "request_address",
+    "reason": "PROFILE_RESTRICTED"
+  },
+  "fallback": "pickup",
+  "userDecision": "APPROVED",
+  "selection": {
+    "peer": "printhub",
+    "service": "express",
+    "mode": "pickup",
+    "amount": 305,
+    "currency": "INR",
+    "quoteId": "ph-exp-1"
+  },
+  "outcome": "SIMULATED_SUCCESS",
+  "history": [
+    {"seq": 1, "time": 1798628400000, "stage": "policy", "boundary": "data", "action": "request_address", "peer": "printhub", "fieldLabels": ["full_address"], "effect": "DENY", "reason": "PROFILE_RESTRICTED"},
+    {"seq": 2, "time": 1798628401000, "stage": "user", "action": "choose_pickup", "peer": "printhub"},
+    {"seq": 3, "time": 1798628402000, "stage": "policy", "boundary": "tool", "action": "mock_confirm", "peer": "printhub", "fieldLabels": ["service", "mode", "quoteId", "amount", "currency"], "effect": "REQUIRE_APPROVAL", "reason": "APPROVAL_REQUIRED", "outcome": "PENDING"},
+    {"seq": 4, "time": 1798628403000, "stage": "user", "action": "mock_confirm", "peer": "printhub", "fieldLabels": ["service", "mode", "quoteId", "amount", "currency"], "outcome": "APPROVED"},
+    {"seq": 5, "time": 1798628404000, "stage": "policy", "boundary": "tool", "action": "mock_confirm", "peer": "printhub", "fieldLabels": ["service", "mode", "quoteId", "amount", "currency"], "effect": "ALLOW", "reason": "OK"},
+    {"seq": 6, "time": 1798628405000, "stage": "tool", "boundary": "tool", "action": "mock_confirm", "peer": "printhub", "fieldLabels": ["service", "mode", "quoteId", "amount", "currency"], "outcome": "SIMULATED_SUCCESS", "reason": "OK"}
+  ]
+}
